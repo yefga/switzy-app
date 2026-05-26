@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switzy - Git Identity Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0E0E18; color: #F8F8F8; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-purple-500 selection:text-white">
+
+    <main class="flex-grow container mx-auto px-6 py-20 flex flex-col items-center justify-center text-center">
+        <!-- Header Section -->
+        <div class="mb-12 max-w-3xl">
+            <h1 id="app-name" class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-600">Loading...</h1>
+            <p id="app-tagline" class="text-xl md:text-2xl text-gray-300 font-medium mb-6"></p>
+            <p id="app-desc" class="text-base md:text-lg text-gray-400 leading-relaxed"></p>
+        </div>
+
+        <!-- Download Buttons -->
+        <div id="downloads" class="flex flex-col sm:flex-row gap-4 mb-20">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Features Grid -->
+        <div id="features" class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl text-left">
+            <!-- Rendered via JS -->
+        </div>
+    </main>
+
+    <footer class="py-8 text-center text-gray-500 text-sm border-t border-white/5">
+        <div class="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; <span id="year"></span> Switzy. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="CHANGELOG.md" class="hover:text-purple-400 transition-colors">Changelog</a>
+                <a id="github-link" href="#" target="_blank" class="hover:text-purple-400 transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        fetch('data.json')
+            .then(response => response.json())
+            .then(data => {
+                // Populate Text
+                document.title = `${data.app.name} - ${data.app.tagline}`;
+                document.getElementById('app-name').textContent = data.app.name;
+                document.getElementById('app-tagline').textContent = data.app.tagline;
+                document.getElementById('app-desc').textContent = data.app.description;
+                document.getElementById('github-link').href = data.app.github;
+
+                // Populate Features
+                const featuresContainer = document.getElementById('features');
+                data.features.forEach(feature => {
+                    const el = document.createElement('div');
+                    el.className = 'glass-panel p-6 rounded-2xl hover:bg-white/5 transition-colors';
+                    el.innerHTML = `
+                        <div class="text-3xl mb-4">${feature.icon}</div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-100">${feature.title}</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">${feature.description}</p>
+                    `;
+                    featuresContainer.appendChild(el);
+                });
+
+                // Populate Downloads
+                const downloadsContainer = document.getElementById('downloads');
+                const platforms = ['macOS', 'windows', 'linux'];
+                
+                platforms.forEach(platform => {
+                    const info = data.downloads[platform];
+                    const btn = document.createElement(info.available ? 'a' : 'button');
+                    
+                    btn.className = `px-8 py-3 rounded-full font-semibold transition-all duration-200 flex items-center justify-center min-w-[200px] ${
+                        info.available 
+                        ? 'bg-purple-600 hover:bg-purple-500 text-white shadow-[0_0_20px_rgba(124,58,237,0.3)]' 
+                        : 'glass-panel text-gray-500 cursor-not-allowed'
+                    }`;
+                    
+                    btn.textContent = info.text;
+                    
+                    if (info.available) {
+                        btn.href = info.url;
+                        btn.target = "_blank";
+                    } else {
+                        btn.disabled = true;
+                    }
+                    
+                    downloadsContainer.appendChild(btn);
+                });
+            })
+            .catch(error => {
+                console.error('Error loading data:', error);
+                document.getElementById('app-name').textContent = "Error loading content.";
+            });
+    </script>
+</body>
+</html>

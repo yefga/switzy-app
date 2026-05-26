@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "Switzy",
+    "tagline": "Minimalism SSH & Git Profile Identity Manager",
+    "description": "A lightweight, premium desktop application designed for developers who manage multiple Git identities. Switch between different Git profiles—names, emails, and SSH keys—with a single click, ensuring you always commit with the correct credentials.",
+    "github": "https://github.com/yefga/switzy"
+  },
+  "features": [
+    {
+      "icon": "🚀",
+      "title": "Instant Identity Switching",
+      "description": "Effortlessly toggle between work, personal, and project-specific Git profiles."
+    },
+    {
+      "icon": "🔑",
+      "title": "SSH Key Management",
+      "description": "Generate and manage SSH keys within the app, eliminating the need for manual terminal commands."
+    },
+    {
+      "icon": "✨",
+      "title": "Premium UI",
+      "description": "Features a modern interface designed to feel native and 'at home' on your desktop."
+    },
+    {
+      "icon": "🔄",
+      "title": "Auto Configuration",
+      "description": "Automatically updates your global or local .gitconfig files as you switch profiles."
+    }
+  ],
+  "downloads": {
+    "macOS": {
+      "available": true,
+      "url": "https://github.com/yefga/switzy/releases/latest",
+      "text": "Download for macOS"
+    },
+    "windows": {
+      "available": false,
+      "text": "Windows (Coming Soon)"
+    },
+    "linux": {
+      "available": false,
+      "text": "Linux (Coming Soon)"
+    }
+  }
+}
