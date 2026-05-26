@@ -2,7 +2,7 @@
   "app": {
     "name": "Switzy",
     "tagline": "Minimalism SSH & Git Profile Identity Manager",
-    "description": "A lightweight, premium desktop application designed for developers who manage multiple Git identities. Switch between different Git profiles—names, emails, and SSH keys—with a single click, ensuring you always commit with the correct credentials.",
+    "description": "A lightweight, premium desktop application designed for developers who manage multiple Git identities. Switch between different Git profiles—names, emails, and SSH keys—with a single click. Install via Homebrew: brew install --cask yefga/tap/switzy",
     "github": "https://github.com/yefga/switzy",
     "og": {
       "url": "https://yefga.github.io/switzy-app/",
@@ -36,7 +36,12 @@
     "macOS": {
       "available": true,
       "url": "https://github.com/yefga/switzy/releases/latest",
-      "text": "Download for macOS"
+      "text": "Direct Download (macOS)"
+    },
+    "macOS_brew": {
+      "available": true,
+      "url": "https://github.com/yefga/switzy",
+      "text": "Install via Homebrew"
     },
     "windows": {
       "available": false,
