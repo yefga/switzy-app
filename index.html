@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Switzy - Git Identity Manager</title>
+    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="icon" type="image/png" href="icon.png">
+    
+    <!-- Open Graph / Marketing -->
+    <meta property="og:type" content="website">
+    <meta id="og-url" property="og:url" content="">
+    <meta id="og-title" property="og:title" content="">
+    <meta id="og-description" property="og:description" content="">
+    <meta id="og-image" property="og:image" content="">
+
+    <!-- Twitter -->
+    <meta id="twitter-card" name="twitter:card" content="">
+    <meta id="twitter-url" property="twitter:url" content="">
+    <meta id="twitter-title" name="twitter:title" content="">
+    <meta id="twitter-description" name="twitter:description" content="">
+    <meta id="twitter-image" name="twitter:image" content="">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { background-color: #0E0E18; color: #F8F8F8; }
@@ -52,11 +69,26 @@
             .then(response => response.json())
             .then(data => {
                 // Populate Text
-                document.title = `${data.app.name} - ${data.app.tagline}`;
+                const fullTitle = `${data.app.name} - ${data.app.tagline}`;
+                document.title = fullTitle;
                 document.getElementById('app-name').textContent = data.app.name;
                 document.getElementById('app-tagline').textContent = data.app.tagline;
                 document.getElementById('app-desc').textContent = data.app.description;
                 document.getElementById('github-link').href = data.app.github;
+
+                // Populate Meta Tags
+                if (data.app.og) {
+                    document.getElementById('og-title').content = fullTitle;
+                    document.getElementById('og-description').content = data.app.description;
+                    document.getElementById('og-url').content = data.app.og.url;
+                    document.getElementById('og-image').content = data.app.og.image;
+                    
+                    document.getElementById('twitter-title').content = fullTitle;
+                    document.getElementById('twitter-description').content = data.app.description;
+                    document.getElementById('twitter-url').content = data.app.og.url;
+                    document.getElementById('twitter-image').content = data.app.og.image;
+                    document.getElementById('twitter-card').content = data.app.og.twitter_card;
+                }
 
                 // Populate Features
                 const featuresContainer = document.getElementById('features');
@@ -100,6 +132,11 @@
             .catch(error => {
                 console.error('Error loading data:', error);
                 document.getElementById('app-name').textContent = "Error loading content.";
+            });
+    </script>
+</body>
+</html>
+cument.getElementById('app-name').textContent = "Error loading content.";
             });
     </script>
 </body>
